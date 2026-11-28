@@ -1,0 +1,17 @@
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\bin\Debug\net10.0\GSI.Infrastructure.deps.json
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\bin\Debug\net10.0\GSI.Infrastructure.dll
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\bin\Debug\net10.0\GSI.Infrastructure.pdb
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\bin\Debug\net10.0\GSI.Application.dll
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\bin\Debug\net10.0\GSI.Domain.dll
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\bin\Debug\net10.0\GSI.Domain.pdb
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\bin\Debug\net10.0\GSI.Application.pdb
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\GSI.Infrastructure.csproj.AssemblyReference.cache
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\GSI.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\GSI.Infrastructure.AssemblyInfoInputs.cache
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\GSI.Infrastructure.AssemblyInfo.cs
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\GSI.Infrastructure.csproj.CoreCompileInputs.cache
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\GSI.Infr.98C4D631.Up2Date
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\GSI.Infrastructure.dll
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\refint\GSI.Infrastructure.dll
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\GSI.Infrastructure.pdb
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\ref\GSI.Infrastructure.dll

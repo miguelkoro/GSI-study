@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "VIGEqzkK6hA=",
+  "success": true,
+  "projectFilePath": "G:\\GitRepos\\.NET\\gsi-study\\backend\\GSI.API\\GSI.API.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Miguelkoro\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.12\\microsoft.aspnetcore.openapi.10.0.12.nupkg.sha512",
+    "C:\\Users\\Miguelkoro\\.nuget\\packages\\microsoft.openapi\\2.12.0\\microsoft.openapi.2.12.0.nupkg.sha512"
+  ],
+  "logs": []
+}
