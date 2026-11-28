@@ -9,3 +9,4 @@ G:\GitRepos\.NET\gsi-study\backend\GSI.Domain\obj\Debug\net10.0\GSI.Domain.dll
 G:\GitRepos\.NET\gsi-study\backend\GSI.Domain\obj\Debug\net10.0\refint\GSI.Domain.dll
 G:\GitRepos\.NET\gsi-study\backend\GSI.Domain\obj\Debug\net10.0\GSI.Domain.pdb
 G:\GitRepos\.NET\gsi-study\backend\GSI.Domain\obj\Debug\net10.0\ref\GSI.Domain.dll
+G:\GitRepos\.NET\gsi-study\backend\GSI.Domain\obj\Debug\net10.0\GSI.Domain.sourcelink.json

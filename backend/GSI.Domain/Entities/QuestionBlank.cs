@@ -26,6 +26,14 @@ public class QuestionBlank
 
     public Question Question { get; private set; } = null!;
 
+    public void AddAcceptedAnswer(
+        string answer,
+        bool isCaseSensitive = false)
+    {
+        AcceptedAnswers.Add(new QuestionBlankAcceptedAnswer(
+            Id, answer, isCaseSensitive));
+    }
+
     public ICollection<QuestionBlankAcceptedAnswer> AcceptedAnswers { get; private set; }
         = new List<QuestionBlankAcceptedAnswer>();
 }

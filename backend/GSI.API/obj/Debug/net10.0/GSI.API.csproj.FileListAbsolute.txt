@@ -37,3 +37,4 @@ G:\GitRepos\.NET\gsi-study\backend\GSI.API\obj\Debug\net10.0\refint\GSI.API.dll
 G:\GitRepos\.NET\gsi-study\backend\GSI.API\obj\Debug\net10.0\GSI.API.pdb
 G:\GitRepos\.NET\gsi-study\backend\GSI.API\obj\Debug\net10.0\GSI.API.genruntimeconfig.cache
 G:\GitRepos\.NET\gsi-study\backend\GSI.API\obj\Debug\net10.0\ref\GSI.API.dll
+G:\GitRepos\.NET\gsi-study\backend\GSI.API\obj\Debug\net10.0\GSI.API.sourcelink.json

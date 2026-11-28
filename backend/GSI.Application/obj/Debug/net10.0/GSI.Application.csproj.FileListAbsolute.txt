@@ -13,3 +13,4 @@ G:\GitRepos\.NET\gsi-study\backend\GSI.Application\obj\Debug\net10.0\GSI.Applica
 G:\GitRepos\.NET\gsi-study\backend\GSI.Application\obj\Debug\net10.0\refint\GSI.Application.dll
 G:\GitRepos\.NET\gsi-study\backend\GSI.Application\obj\Debug\net10.0\GSI.Application.pdb
 G:\GitRepos\.NET\gsi-study\backend\GSI.Application\obj\Debug\net10.0\ref\GSI.Application.dll
+G:\GitRepos\.NET\gsi-study\backend\GSI.Application\obj\Debug\net10.0\GSI.Application.sourcelink.json

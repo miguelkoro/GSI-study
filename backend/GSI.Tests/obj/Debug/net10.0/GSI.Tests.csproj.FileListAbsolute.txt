@@ -102,3 +102,4 @@ G:\GitRepos\.NET\gsi-study\backend\GSI.Tests\obj\Debug\net10.0\refint\GSI.Tests.
 G:\GitRepos\.NET\gsi-study\backend\GSI.Tests\obj\Debug\net10.0\GSI.Tests.pdb
 G:\GitRepos\.NET\gsi-study\backend\GSI.Tests\obj\Debug\net10.0\GSI.Tests.genruntimeconfig.cache
 G:\GitRepos\.NET\gsi-study\backend\GSI.Tests\obj\Debug\net10.0\ref\GSI.Tests.dll
+G:\GitRepos\.NET\gsi-study\backend\GSI.Tests\obj\Debug\net10.0\GSI.Tests.sourcelink.json

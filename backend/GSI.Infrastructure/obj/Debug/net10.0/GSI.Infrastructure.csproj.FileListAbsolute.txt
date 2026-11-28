@@ -15,3 +15,4 @@ G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\GSI.Infr
 G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\refint\GSI.Infrastructure.dll
 G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\GSI.Infrastructure.pdb
 G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\ref\GSI.Infrastructure.dll
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\GSI.Infrastructure.sourcelink.json
