@@ -16,3 +16,5 @@ G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\refint\G
 G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\GSI.Infrastructure.pdb
 G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\ref\GSI.Infrastructure.dll
 G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\GSI.Infrastructure.sourcelink.json
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\bin\Debug\net10.0\GSI.Infrastructure.runtimeconfig.json
+G:\GitRepos\.NET\gsi-study\backend\GSI.Infrastructure\obj\Debug\net10.0\GSI.Infrastructure.genruntimeconfig.cache

@@ -1,3 +1,5 @@
+
+using GSI.Domain.Common;
 using GSI.Domain.Entities;
 using GSI.Domain.Enums;
 
@@ -36,7 +38,7 @@ public static class QuestionStructureValidator
                 break;
 
             default:
-                throw new InvalidOperationException(
+                throw new DomainException(
                     $"Unsupported question type: {question.Type}");
         }
     }
@@ -45,13 +47,13 @@ public static class QuestionStructureValidator
     {
         if (question.Options.Count < 2)
         {
-            throw new InvalidOperationException(
+            throw new DomainException(
                 "A single-choice question must have at least two options.");
         }
 
         if (question.Options.Count(option => option.IsCorrect) != 1)
         {
-            throw new InvalidOperationException(
+            throw new DomainException(
                 "A single-choice question must have exactly one correct option.");
         }
 
@@ -65,15 +67,16 @@ public static class QuestionStructureValidator
     {
         if (question.Options.Count < 2)
         {
-            throw new InvalidOperationException(
+            throw new DomainException(
                 "A multiple-choice question must have at least two options.");
         }
 
         if (question.Options.All(option => !option.IsCorrect))
         {
-            throw new InvalidOperationException(
+            throw new DomainException(
                 "A multiple-choice question must have at least one correct option.");
         }
+
         ValidateUniquePositions(
             question.Options,
             option => option.Position,
@@ -84,32 +87,34 @@ public static class QuestionStructureValidator
     {
         if (question.MatchPairs.Count < 2)
         {
-            throw new InvalidOperationException(
+            throw new DomainException(
                 "A matching question must have at least two pairs.");
         }
+
         ValidateUniquePositions(
-        question.MatchPairs,
-        pair => pair.Position,
-        "Matching pair");
+            question.MatchPairs,
+            pair => pair.Position,
+            "Matching pair");
     }
 
     private static void ValidateFillInTheBlanks(Question question)
     {
         if (question.Blanks.Count == 0)
         {
-            throw new InvalidOperationException(
+            throw new DomainException(
                 "A fill-in-the-blanks question must have at least one blank.");
         }
 
         if (question.Blanks.Any(blank => blank.AcceptedAnswers.Count == 0))
         {
-            throw new InvalidOperationException(
+            throw new DomainException(
                 "Every blank must have at least one accepted answer.");
         }
+
         ValidateUniquePositions(
-        question.Blanks,
-        blank => blank.Position,
-        "Blank");
+            question.Blanks,
+            blank => blank.Position,
+            "Blank");
     }
 
     private static void ValidateUniquePositions<T>(
@@ -121,7 +126,7 @@ public static class QuestionStructureValidator
 
         if (positions.Distinct().Count() != positions.Count)
         {
-            throw new InvalidOperationException(
+            throw new DomainException(
                 $"{itemName} positions must be unique.");
         }
     }
@@ -130,7 +135,7 @@ public static class QuestionStructureValidator
     {
         if (question.TrueFalse is null)
         {
-            throw new InvalidOperationException(
+            throw new DomainException(
                 "A true/false question must have a correct answer.");
         }
     }
@@ -141,7 +146,7 @@ public static class QuestionStructureValidator
 
         if (items.Count < 2)
         {
-            throw new InvalidOperationException(
+            throw new DomainException(
                 "An ordering question must have at least two items.");
         }
 
@@ -154,7 +159,7 @@ public static class QuestionStructureValidator
 
         if (!positions.SequenceEqual(expectedPositions))
         {
-            throw new InvalidOperationException(
+            throw new DomainException(
                 "Ordering positions must be unique and consecutive, starting at zero.");
         }
     }

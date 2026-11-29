@@ -13,8 +13,8 @@ public class QuestionMatchPair
     {
         Id = Guid.NewGuid();
         QuestionId = Guard.AgainstEmptyGuid(questionId, nameof(questionId));
-        LeftItem = leftItem;
-        RightItem = rightItem;
+        LeftItem = Guard.AgainstNullOrWhiteSpace(leftItem, nameof(leftItem));
+        RightItem = Guard.AgainstNullOrWhiteSpace(rightItem, nameof(rightItem));
         Position = Guard.AgainstNegative(position, nameof(position));
     }
 

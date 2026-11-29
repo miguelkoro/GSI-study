@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GSI.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dcbb11b008cadee18be18e076bc976a94ff20579")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a9045ff9a3ee63a4ff1c853164d69eeb6259b0d")]
 [assembly: System.Reflection.AssemblyProductAttribute("GSI.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GSI.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

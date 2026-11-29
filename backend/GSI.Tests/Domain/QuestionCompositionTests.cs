@@ -67,11 +67,43 @@ public class QuestionCompositionTests
         var question = CreateQuestion(QuestionType.FillInTheBlanks);
 
         var blank = question.AddBlank(0, "Protocolo");
-
-        blank.AddAcceptedAnswer("TCP");
+        question.AddAcceptedAnswer(blank.Id, "TCP");
 
         Assert.Single(question.Blanks);
         Assert.Single(blank.AcceptedAnswers);
+    }
+
+    [Fact]
+    public void AddAcceptedAnswer_WrongQuestionType_ThrowsDomainException()
+    {
+        var question = CreateQuestion(QuestionType.SingleChoice);
+
+        Assert.Throws<DomainException>(() =>
+            question.AddAcceptedAnswer(Guid.NewGuid(), "TCP"));
+    }
+
+    [Fact]
+    public void AddAcceptedAnswer_BlankDoesNotBelongToQuestion_ThrowsDomainException()
+    {
+        var question = CreateQuestion(QuestionType.FillInTheBlanks);
+
+        Assert.Throws<DomainException>(() =>
+            question.AddAcceptedAnswer(Guid.NewGuid(), "TCP"));
+    }
+
+    [Fact]
+    public void AddAcceptedAnswer_WhenQuestionIsNotDraft_ThrowsDomainException()
+    {
+        var question = CreateQuestion(QuestionType.FillInTheBlanks);
+
+        var blank = question.AddBlank(0);
+        question.AddAcceptedAnswer(blank.Id, "TCP");
+
+        question.RequestReview();
+        question.Approve();
+
+        Assert.Throws<DomainException>(() =>
+            question.AddAcceptedAnswer(blank.Id, "UDP"));
     }
 
     [Fact]
@@ -130,14 +162,14 @@ public class QuestionCompositionTests
     }
 
     [Fact]
-    public void Validate_InvalidSingleChoice_ThrowsException()
+    public void Validate_InvalidSingleChoice_ThrowsDomainException()
     {
         var question = CreateQuestion(QuestionType.SingleChoice);
 
         question.AddOption("Opción A", true, 0);
         question.AddOption("Opción B", true, 1);
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<DomainException>(() =>
             QuestionStructureValidator.Validate(question));
     }
 
@@ -170,19 +202,19 @@ public class QuestionCompositionTests
         var question = CreateQuestion(QuestionType.FillInTheBlanks);
 
         var blank = question.AddBlank(0);
-        blank.AddAcceptedAnswer("TCP");
+        question.AddAcceptedAnswer(blank.Id, "TCP");
 
         QuestionStructureValidator.Validate(question);
     }
 
     [Fact]
-    public void Validate_FillInTheBlanksWithoutAcceptedAnswers_ThrowsException()
+    public void Validate_FillInTheBlanksWithoutAcceptedAnswers_ThrowsDomainException()
     {
         var question = CreateQuestion(QuestionType.FillInTheBlanks);
 
         question.AddBlank(0);
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<DomainException>(() =>
             QuestionStructureValidator.Validate(question));
     }
 
@@ -209,14 +241,14 @@ public class QuestionCompositionTests
     }
 
     [Fact]
-    public void Validate_OrderingWithRepeatedPositions_ThrowsException()
+    public void Validate_OrderingWithRepeatedPositions_ThrowsDomainException()
     {
         var question = CreateQuestion(QuestionType.Ordering);
 
         question.AddOrderingItem("Primero", 0);
         question.AddOrderingItem("Segundo", 0);
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<DomainException>(() =>
             QuestionStructureValidator.Validate(question));
     }
 
@@ -241,48 +273,127 @@ public class QuestionCompositionTests
 
         question.RequestReview();
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<DomainException>(() =>
             question.Approve());
 
         Assert.Equal(QuestionStatus.PendingReview, question.Status);
     }
-    
+
     [Fact]
-    public void Validate_SingleChoiceWithRepeatedPositions_ThrowsException()
+    public void Validate_SingleChoiceWithRepeatedPositions_ThrowsDomainException()
     {
         var question = CreateQuestion(QuestionType.SingleChoice);
 
         question.AddOption("Correcta", true, 0);
         question.AddOption("Incorrecta", false, 0);
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<DomainException>(() =>
             QuestionStructureValidator.Validate(question));
     }
 
     [Fact]
-    public void Validate_MatchingWithRepeatedPositions_ThrowsException()
+    public void Validate_MatchingWithRepeatedPositions_ThrowsDomainException()
     {
         var question = CreateQuestion(QuestionType.Matching);
 
         question.AddMatchPair("HTTP", "Protocolo web", 0);
         question.AddMatchPair("DNS", "Resolución de nombres", 0);
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<DomainException>(() =>
             QuestionStructureValidator.Validate(question));
     }
 
     [Fact]
-    public void Validate_BlanksWithRepeatedPositions_ThrowsException()
+    public void Validate_BlanksWithRepeatedPositions_ThrowsDomainException()
     {
         var question = CreateQuestion(QuestionType.FillInTheBlanks);
 
         var firstBlank = question.AddBlank(0);
-        firstBlank.AddAcceptedAnswer("TCP");
+        question.AddAcceptedAnswer(firstBlank.Id, "TCP");
 
         var secondBlank = question.AddBlank(0);
-        secondBlank.AddAcceptedAnswer("UDP");
+        question.AddAcceptedAnswer(secondBlank.Id, "UDP");
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<DomainException>(() =>
             QuestionStructureValidator.Validate(question));
+    }
+
+    [Fact]
+    public void Options_CannotBeModifiedExternally()
+    {
+        var question = CreateQuestion(QuestionType.SingleChoice);
+
+        question.AddOption("Correcta", true, 0);
+
+        var options = question.Options;
+
+        Assert.IsAssignableFrom<IReadOnlyCollection<QuestionOption>>(options);
+        Assert.Throws<NotSupportedException>(() =>
+            ((IList<QuestionOption>)options).Add(
+                new QuestionOption(question.Id, "Externa", false, 1)));
+    }
+
+    [Fact]
+    public void AcceptedAnswers_CannotBeModifiedExternally()
+    {
+        var question = CreateQuestion(QuestionType.FillInTheBlanks);
+
+        var blank = question.AddBlank(0);
+        question.AddAcceptedAnswer(blank.Id, "TCP");
+
+        var answers = blank.AcceptedAnswers;
+
+        Assert.IsAssignableFrom<IReadOnlyCollection<QuestionBlankAcceptedAnswer>>(answers);
+        Assert.Throws<NotSupportedException>(() =>
+            ((IList<QuestionBlankAcceptedAnswer>)answers).Add(
+                new QuestionBlankAcceptedAnswer(blank.Id, "UDP")));
+    }
+
+    [Fact]
+    public void Sources_CannotBeModifiedExternally()
+    {
+        var question = CreateQuestion(QuestionType.SingleChoice);
+
+        question.AddSource(
+            QuestionReferenceType.Manual,
+            "Manual de redes");
+
+        var sources = question.Sources;
+
+        Assert.IsAssignableFrom<IReadOnlyCollection<QuestionSource>>(sources);
+        Assert.Throws<NotSupportedException>(() =>
+            ((IList<QuestionSource>)sources).Add(
+                new QuestionSource(
+                    question.Id,
+                    QuestionReferenceType.Book,
+                    "Libro externo")));
+    }
+
+    [Fact]
+    public void AddOption_UpdatesUpdatedAt()
+    {
+        var question = CreateQuestion(QuestionType.SingleChoice);
+        var initialUpdatedAt = question.UpdatedAt;
+
+        Thread.Sleep(10);
+
+        question.AddOption("Correcta", true, 0);
+
+        Assert.True(question.UpdatedAt > initialUpdatedAt);
+    }
+
+    [Fact]
+    public void AddSource_UpdatesUpdatedAt()
+    {
+        var question = CreateQuestion(QuestionType.SingleChoice);
+        var initialUpdatedAt = question.UpdatedAt;
+
+        Thread.Sleep(10);
+
+        question.AddSource(
+            QuestionReferenceType.Manual,
+            "Manual de redes");
+
+        Assert.True(question.UpdatedAt > initialUpdatedAt);
     }
 }

@@ -38,3 +38,8 @@ G:\GitRepos\.NET\gsi-study\backend\GSI.API\obj\Debug\net10.0\GSI.API.pdb
 G:\GitRepos\.NET\gsi-study\backend\GSI.API\obj\Debug\net10.0\GSI.API.genruntimeconfig.cache
 G:\GitRepos\.NET\gsi-study\backend\GSI.API\obj\Debug\net10.0\ref\GSI.API.dll
 G:\GitRepos\.NET\gsi-study\backend\GSI.API\obj\Debug\net10.0\GSI.API.sourcelink.json
+G:\GitRepos\.NET\gsi-study\backend\GSI.API\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.dll
+G:\GitRepos\.NET\gsi-study\backend\GSI.API\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+G:\GitRepos\.NET\gsi-study\backend\GSI.API\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Relational.dll
+G:\GitRepos\.NET\gsi-study\backend\GSI.API\bin\Debug\net10.0\Npgsql.dll
+G:\GitRepos\.NET\gsi-study\backend\GSI.API\bin\Debug\net10.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll

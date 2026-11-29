@@ -1,8 +1,13 @@
+
 using GSI.Domain.Common;
+
 namespace GSI.Domain.Entities;
-//Representa cada espacio que el usuario debe completar.
+
+// Representa cada espacio que el usuario debe completar.
 public class QuestionBlank
 {
+    private readonly List<QuestionBlankAcceptedAnswer> _acceptedAnswers = new();
+
     private QuestionBlank() { }
 
     public QuestionBlank(
@@ -26,14 +31,14 @@ public class QuestionBlank
 
     public Question Question { get; private set; } = null!;
 
-    public void AddAcceptedAnswer(
+    public IReadOnlyCollection<QuestionBlankAcceptedAnswer> AcceptedAnswers
+        => _acceptedAnswers.AsReadOnly();
+
+    internal void AddAcceptedAnswer(
         string answer,
         bool isCaseSensitive = false)
     {
-        AcceptedAnswers.Add(new QuestionBlankAcceptedAnswer(
-            Id, answer, isCaseSensitive));
+        _acceptedAnswers.Add(
+            new QuestionBlankAcceptedAnswer(Id, answer, isCaseSensitive));
     }
-
-    public ICollection<QuestionBlankAcceptedAnswer> AcceptedAnswers { get; private set; }
-        = new List<QuestionBlankAcceptedAnswer>();
 }

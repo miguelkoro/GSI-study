@@ -1,3 +1,4 @@
+
 using GSI.Domain.Common;
 using GSI.Domain.Enums;
 using GSI.Domain.Validators;
@@ -6,6 +7,12 @@ namespace GSI.Domain.Entities;
 
 public class Question
 {
+    private readonly List<QuestionOption> _options = new();
+    private readonly List<QuestionMatchPair> _matchPairs = new();
+    private readonly List<QuestionBlank> _blanks = new();
+    private readonly List<QuestionOrderingItem> _orderingItems = new();
+    private readonly List<QuestionSource> _sources = new();
+
     private Question() { }
 
     public Question(
@@ -51,19 +58,26 @@ public class Question
 
     public Topic Topic { get; private set; } = null!;
 
-    public ICollection<QuestionOption> Options { get; private set; } = new List<QuestionOption>();
+    public IReadOnlyCollection<QuestionOption> Options => _options.AsReadOnly();
 
-    public ICollection<QuestionMatchPair> MatchPairs { get; private set; } = new List<QuestionMatchPair>();
+    public IReadOnlyCollection<QuestionMatchPair> MatchPairs => _matchPairs.AsReadOnly();
 
-    public ICollection<QuestionBlank> Blanks { get; private set; } = new List<QuestionBlank>();
+    public IReadOnlyCollection<QuestionBlank> Blanks => _blanks.AsReadOnly();
 
     public QuestionTrueFalse? TrueFalse { get; private set; }
 
-    public ICollection<QuestionOrderingItem> OrderingItems { get; private set; } = new List<QuestionOrderingItem>();
+    public IReadOnlyCollection<QuestionOrderingItem> OrderingItems => _orderingItems.AsReadOnly();
+
+    public IReadOnlyCollection<QuestionSource> Sources => _sources.AsReadOnly();
 
     private void EnsureCanEditStructure()
     {
         EnsureStatus(QuestionStatus.Draft);
+    }
+
+    private void UpdateTimestamp()
+    {
+        UpdatedAt = DateTimeOffset.UtcNow;
     }
 
     private void EnsureQuestionType(QuestionType expectedType)
@@ -90,9 +104,11 @@ public class Question
                 "Options can only be added to single-choice or multiple-choice questions.");
         }
 
-        Options.Add(new QuestionOption(
+        _options.Add(new QuestionOption(
             Id, text, isCorrect, position, explanation));
+        UpdateTimestamp();
     }
+
     public void AddMatchPair(
         string leftItem,
         string rightItem,
@@ -101,8 +117,9 @@ public class Question
         EnsureCanEditStructure();
         EnsureQuestionType(QuestionType.Matching);
 
-        MatchPairs.Add(new QuestionMatchPair(
+        _matchPairs.Add(new QuestionMatchPair(
             Id, leftItem, rightItem, position));
+        UpdateTimestamp();
     }
 
     public QuestionBlank AddBlank(
@@ -114,9 +131,29 @@ public class Question
 
         var blank = new QuestionBlank(Id, position, placeholder);
 
-        Blanks.Add(blank);
+        _blanks.Add(blank);
+        UpdateTimestamp();
 
         return blank;
+    }
+
+    public void AddAcceptedAnswer(
+        Guid blankId,
+        string answer,
+        bool isCaseSensitive = false)
+    {
+        EnsureCanEditStructure();
+        EnsureQuestionType(QuestionType.FillInTheBlanks);
+
+        var blank = _blanks.FirstOrDefault(b => b.Id == blankId);
+
+        if (blank is null)
+        {
+            throw new DomainException(
+                "The specified blank does not belong to this question.");
+        }
+        UpdateTimestamp();
+        blank.AddAcceptedAnswer(answer, isCaseSensitive);
     }
 
     public void SetTrueFalseAnswer(bool correctAnswer)
@@ -129,7 +166,7 @@ public class Question
             throw new DomainException(
                 "A true/false question already has an answer configured.");
         }
-
+        UpdateTimestamp();
         TrueFalse = new QuestionTrueFalse(Id, correctAnswer);
     }
 
@@ -138,8 +175,43 @@ public class Question
         EnsureCanEditStructure();
         EnsureQuestionType(QuestionType.Ordering);
 
-        OrderingItems.Add(new QuestionOrderingItem(
+        _orderingItems.Add(new QuestionOrderingItem(
             Id, text, correctPosition));
+        UpdateTimestamp();
+    }
+
+    public QuestionSource AddSource(
+        QuestionReferenceType referenceType,
+        string title,
+        string? organization = null,
+        int? year = null,
+        string? examName = null,
+        string? exercise = null,
+        int? questionNumber = null,
+        string? documentReference = null,
+        int? pageNumber = null,
+        string? url = null,
+        string? notes = null)
+    {
+        EnsureCanEditStructure();
+
+        var source = new QuestionSource(
+            Id,
+            referenceType,
+            title,
+            organization,
+            year,
+            examName,
+            exercise,
+            questionNumber,
+            documentReference,
+            pageNumber,
+            url,
+            notes);
+
+        _sources.Add(source);
+        UpdateTimestamp();
+        return source;
     }
 
     public void RequestReview()
@@ -195,7 +267,4 @@ public class Question
         Status = newStatus;
         UpdatedAt = DateTimeOffset.UtcNow;
     }
-
-    public ICollection<QuestionSource> Sources { get; private set; }
-    = new List<QuestionSource>();
 }

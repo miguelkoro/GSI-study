@@ -17,7 +17,7 @@ public class QuestionOption
         Text = Guard.AgainstNullOrWhiteSpace(text, nameof(text));
         IsCorrect = isCorrect;
         Position = Guard.AgainstNegative(position, nameof(position));
-        Explanation = explanation;
+        Explanation = explanation?.Trim();
     }
 
     public Guid Id { get; private set; }
