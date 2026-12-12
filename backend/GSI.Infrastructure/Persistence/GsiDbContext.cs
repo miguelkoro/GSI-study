@@ -29,6 +29,11 @@ public class GsiDbContext : DbContext
 
     public DbSet<QuestionSource> QuestionSources => Set<QuestionSource>();
 
+    //EXAM
+    public DbSet<Exam> Exams => Set<Exam>();
+    public DbSet<ExamSection> ExamSections => Set<ExamSection>();
+    public DbSet<ExamQuestion> ExamQuestions => Set<ExamQuestion>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

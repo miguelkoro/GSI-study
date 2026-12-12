@@ -178,4 +178,16 @@ public class ExamTests
                 "Simulacro",
                 correctionMode: (CorrectionMode)999));
     }
+
+    [Fact]
+    public void Constructor_ZeroIncorrectAndUnansweredPoints_CreatesExam()
+    {
+        var exam = new Exam(
+            "Simulacro",
+            defaultIncorrectPoints: 0m,
+            defaultUnansweredPoints: 0m);
+
+        Assert.Equal(0m, exam.DefaultIncorrectPoints);
+        Assert.Equal(0m, exam.DefaultUnansweredPoints);
+    }
 }
