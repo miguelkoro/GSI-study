@@ -21,11 +21,14 @@ public class Question
         QuestionType type,
         QuestionDifficulty difficulty,
         QuestionSourceType sourceType,
-        decimal defaultPoints = 1.0m)
+        decimal defaultPoints = 1.0m,
+        string? explanation = null)
+
     {
         Id = Guid.NewGuid();
         TopicId = Guard.AgainstEmptyGuid(topicId, nameof(topicId));
         Statement = Guard.AgainstNullOrWhiteSpace(statement, nameof(statement));
+        Explanation = string.IsNullOrWhiteSpace(explanation) ? null : explanation.Trim();
         Type = Guard.AgainstInvalidEnum(type, nameof(type));
         Difficulty = Guard.AgainstInvalidEnum(difficulty, nameof(difficulty));
         SourceType = Guard.AgainstInvalidEnum(sourceType, nameof(sourceType));
@@ -41,6 +44,8 @@ public class Question
     public Guid TopicId { get; private set; }
 
     public string Statement { get; private set; } = string.Empty;
+
+    public string? Explanation { get; private set; }
 
     public QuestionType Type { get; private set; }
 
@@ -156,7 +161,9 @@ public class Question
         blank.AddAcceptedAnswer(answer, isCaseSensitive);
     }
 
-    public void SetTrueFalseAnswer(bool correctAnswer)
+    public void SetTrueFalseAnswer(
+        bool correctAnswer,
+        string? explanation = null)
     {
         EnsureCanEditStructure();
         EnsureQuestionType(QuestionType.TrueFalse);
@@ -166,8 +173,9 @@ public class Question
             throw new DomainException(
                 "A true/false question already has an answer configured.");
         }
+
+        TrueFalse = new QuestionTrueFalse(Id, correctAnswer, explanation);
         UpdateTimestamp();
-        TrueFalse = new QuestionTrueFalse(Id, correctAnswer);
     }
 
     public void AddOrderingItem(string text, int correctPosition)
