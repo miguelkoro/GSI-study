@@ -1,6 +1,6 @@
-@GSI.API_HostAddress = http://localhost:5139
+@GSI.API_HostAddress = http://localhost:5432
 
-GET {{GSI.API_HostAddress}}/weatherforecast/
+GET {{GSI.API_HostAddress}}/openapi/v1.json
 Accept: application/json
 
 ###
